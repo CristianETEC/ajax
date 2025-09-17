@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Exemplo AJAX com jQuery</title>
+  <script src="js/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <h2>Digite seu nome:</h2>
+  <input type="text" id="nome" placeholder="Seu nome">
+  <button id="enviar">Enviar</button>
+  <p id="resposta"></p>
+
+  <script>
+    $('#enviar').click(function() {
+      var nome = $('#nome').val();
+
+      $.ajax({
+        url: 'resposta.php', // Arquivo que processa a requisição
+        type: 'POST',
+        data: { nome: nome },
+        beforeSend: function() {
+          $('#resposta').html('Processando...');
+        },
+        success: function(data) {
+          $('#resposta').html(data);
+        },
+        error: function() {
+          $('#resposta').html('Erro ao enviar dados.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
